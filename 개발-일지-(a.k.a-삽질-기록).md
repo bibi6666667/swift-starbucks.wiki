@@ -37,3 +37,6 @@
   - 홈VC에 넣을 자식VC가 UICollectionViewController였는데, 자식VC내에서 뷰 초기화를 다 해주는데도 불구하고 홈VC에서 `self.view.addSubview(yourRecommandVC.view)`를 하니 컬렉션뷰 초기화 에러가 발생한다.
   - 일단은 홈VC에서 필요한 기능을 만들고, 주변에 질문해 방법을 찾은 다음 분리해 봐야겠다.
   - 나중에 홈VC에 두 개의 컬렉션뷰를 추가해야 하는데, 이 때 한 뷰컨으로 관리하기는 힘들고 델리게이트도 중복되니 방법을 얼른 찾아야겠다ㅠ
+- HomeYourRecommandView의 구현을 끝내고 헤더를 만들 차례였는데,
+  - 나는 당연히(?) 가로로 스크롤되는 컬렉션 뷰에 가로 헤더를 넣을 수 있는 줄 알았다ㅠ
+  - 그런데 구글링도 열심히 해보고 width,height도 바꿔봐도 잘 안 돼서, 그냥 헤더 뷰를 컬렉션뷰의 헤더(`UICollectionReusableView`) 가 아닌 UIView로 컬렉션뷰 위에 붙이기로 했다.ㅜ
