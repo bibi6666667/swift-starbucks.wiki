@@ -46,7 +46,7 @@
 - 🪲잘 스크롤되던 yourRecommandView가 스크롤이 안 되길래 디버깅을 했는데, HomeVC에서 `self.view.addSubview(yourRecommandView)`를 해줘야 하는데 `contentView.addSubview(yourRecommandView)`를 하고 있었다.. 이 부분을 고치니 해결
 - HomeView - 메인 이벤트 화면 넣기
 - ❗️Gangwoon께 VC안에 VC를 넣는 방법을 여쭤보고, 중첩된 뷰를 관리하는 다른 방법도 알게 되었다.
-  - 목요일에 하려던 것처럼 .addChild()를 활용해 childVC로 작은 뷰의 컨트롤러들을 관리하기
-  - 상위 뷰컨에서는 하위 뷰와 하위 뷰를 관리하는 모델만 갖고, 그 모델에 뷰에 필요한 델리게이트를 확장하기
-- HomeView의 나머지 요소들을 마저 만들고(yourRecommandView 재활용)
-- 위의 방식으로 리팩토링해야겠다.
+  - (1) 목요일에 하려던 것처럼 .addChild()를 활용해 childVC로 작은 뷰의 컨트롤러들을 관리하기
+  - (2) 상위 뷰컨에서는 하위 뷰와 하위 뷰를 관리하는 모델만 갖고, 그 모델에 뷰에 필요한 델리게이트를 확장하기
+- HomeView의 나머지 요소들을 마저 만들고(yourRecommandView 재활용),
+- (1)의 방식으로 리팩토링해야겠다.
