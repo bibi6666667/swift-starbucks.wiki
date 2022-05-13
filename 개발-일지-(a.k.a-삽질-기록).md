@@ -40,3 +40,7 @@
 - HomeYourRecommandView의 구현을 끝내고 헤더를 만들 차례였는데,
   - 나는 당연히(?) 가로로 스크롤되는 컬렉션 뷰에 가로 헤더를 넣을 수 있는 줄 알았다ㅠ
   - 그런데 구글링도 열심히 해보고 width,height도 바꿔봐도 잘 안 돼서, 그냥 헤더 뷰를 컬렉션뷰의 헤더(`UICollectionReusableView`) 가 아닌 UIView로 컬렉션뷰 위에 붙이기로 했다.ㅜ
+
+### 220513(금)
+- 잘 스크롤되던 yourRecommandView가 스크롤이 안 되길래 디버깅을 했는데, HomeVC에서 `self.view.addSubview(yourRecommandView)`를 해줘야 하는데 `contentView.addSubview(yourRecommandView)`를 하고 있었다.. 이 부분을 고치니 해결
+- HomeView - 메인 이벤트 화면 넣기
