@@ -32,15 +32,21 @@
   - 컬렉션뷰로 만들어서 HomeVC에 넣긴 했는데 잘못 넣은 것 같다..ㅜ
 
 ### 220512(목)
-- 홈 뷰 안에 필요한 작은 뷰들을 따로 만들어 넣는 것처럼, 홈VC안에도 작은 뷰들을 위한 컨트롤러를 만들어 넣으려 했는데 잘 안 된다.
+- ❓홈 뷰 안에 필요한 작은 뷰들을 따로 만들어 넣는 것처럼, 홈VC안에도 작은 뷰들을 위한 컨트롤러를 만들어 넣으려 했는데 잘 안 된다.
   - 홈VC 안에 자식 뷰 컨트롤러로(`addChild()`) 작은 뷰들의 컨트롤러를 넣었는데, 넣은 후 자식 뷰컨들을 코드만으로 부르는 게 안 된다. 구글링 키워드도 잘 모르겠다.
   - 홈VC에 넣을 자식VC가 UICollectionViewController였는데, 자식VC내에서 뷰 초기화를 다 해주는데도 불구하고 홈VC에서 `self.view.addSubview(yourRecommandVC.view)`를 하니 컬렉션뷰 초기화 에러가 발생한다.
+  - ❗️ (강운의 도움) 그냥 내가 yourRecommandVC에 `self.yourRecommandView.delegate = self`를 등록하지 않아서 그런 거였다..🤯 
   - 일단은 홈VC에서 필요한 기능을 만들고, 주변에 질문해 방법을 찾은 다음 분리해 봐야겠다.
   - 나중에 홈VC에 두 개의 컬렉션뷰를 추가해야 하는데, 이 때 한 뷰컨으로 관리하기는 힘들고 델리게이트도 중복되니 방법을 얼른 찾아야겠다ㅠ
 - HomeYourRecommandView의 구현을 끝내고 헤더를 만들 차례였는데,
   - 나는 당연히(?) 가로로 스크롤되는 컬렉션 뷰에 가로 헤더를 넣을 수 있는 줄 알았다ㅠ
-  - 그런데 구글링도 열심히 해보고 width,height도 바꿔봐도 잘 안 돼서, 그냥 헤더 뷰를 컬렉션뷰의 헤더(`UICollectionReusableView`) 가 아닌 UIView로 컬렉션뷰 위에 붙이기로 했다.ㅜ
+  - 그런데 구글링도 열심히 해보고 width,height도 바꿔봐도 잘 안 돼서, 그냥 헤더 뷰를 컬렉션뷰의 헤더(`UICollectionReusableView`) 가 아닌 UIView로 컬렉션뷰 위에 붙이기로 했다.
 
 ### 220513(금)
-- 잘 스크롤되던 yourRecommandView가 스크롤이 안 되길래 디버깅을 했는데, HomeVC에서 `self.view.addSubview(yourRecommandView)`를 해줘야 하는데 `contentView.addSubview(yourRecommandView)`를 하고 있었다.. 이 부분을 고치니 해결
+- 🪲잘 스크롤되던 yourRecommandView가 스크롤이 안 되길래 디버깅을 했는데, HomeVC에서 `self.view.addSubview(yourRecommandView)`를 해줘야 하는데 `contentView.addSubview(yourRecommandView)`를 하고 있었다.. 이 부분을 고치니 해결
 - HomeView - 메인 이벤트 화면 넣기
+- ❗️Gangwoon께 VC안에 VC를 넣는 방법을 여쭤보고, 중첩된 뷰를 관리하는 다른 방법도 알게 되었다.
+  - 목요일에 하려던 것처럼 .addChild()를 활용해 childVC로 작은 뷰의 컨트롤러들을 관리하기
+  - 상위 뷰컨에서는 하위 뷰와 하위 뷰를 관리하는 모델만 갖고, 그 모델에 뷰에 필요한 델리게이트를 확장하기
+- HomeView의 나머지 요소들을 마저 만들고
+- 위의 방식으로 리팩토링해야겠다.
