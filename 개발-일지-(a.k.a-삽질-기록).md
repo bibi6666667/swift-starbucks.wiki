@@ -68,4 +68,9 @@
 ### 220518(수)
 - networkManager로부터 데이터 전달 시 Notification 대신 클로저를 사용하도록 변경 시도
 - 네트워크 통신 및 이미지 캐싱 관련 작업을 나중에 다시 활용할 수 있도록 블로그에 정리
-- 홈 화면의 모든 정보를 API로부터 받아서 보여주는 작업 진행
+- 홈 화면 - yourRecommand 정보를 API로부터 받아서 보여주기 구현
+
+### 220519(목)
+- 홈 화면 - yourRecommand API 통신 코드 리팩토링
+- 홈 화면 - thisTimeRecommand 정보를 API에서 받아 표시
+
