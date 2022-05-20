@@ -82,3 +82,4 @@
 ### 220520(금)
 - 주문 화면 - 주문 리스트 뷰 만들기
   - ❓ constraint 문제... OrderListVC의 View Constraint 지정하는 부분에서, 왜 `orderListVC.view.bottomAnchor.constraint(equalTo: contentView.bottomAnchor)`는 안되고 `orderListVC.view.heightAnchor.constraint(equalToConstant: 800)`는 되는지???? 아마 서브뷰 크기 지정 때문인 것 같은데 bottomAnchor는 안되고 heightAnchor는 되는 이유가 있나..
+  - 일단 보이게 하는것까지 진행했다!
